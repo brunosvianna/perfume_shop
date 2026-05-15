@@ -1,0 +1,34 @@
+import type { Metadata } from 'next';
+import { Cormorant_Garamond, Inter } from 'next/font/google';
+import './globals.css';
+
+const display = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-display',
+  display: 'swap',
+});
+
+const sans = Inter({
+  subsets: ['latin'],
+  variable: '--font-sans',
+  display: 'swap',
+});
+
+export const metadata: Metadata = {
+  title: {
+    default: 'Maison des Parfums — Perfumaria importada, nicho e árabe',
+    template: '%s · Maison des Parfums',
+  },
+  description:
+    'Curadoria de perfumes importados, nicho e árabes em frasco inteiro. Autenticidade, procedência e experiência olfativa.',
+  metadataBase: new URL(process.env.PUBLIC_SITE_URL ?? 'http://localhost:3000'),
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="pt-BR" className={`${display.variable} ${sans.variable}`}>
+      <body className="min-h-screen bg-ink-50 font-sans text-ink-800 antialiased">{children}</body>
+    </html>
+  );
+}

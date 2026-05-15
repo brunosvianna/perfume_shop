@@ -1,0 +1,52 @@
+# Dependências
+node_modules/
+.pnpm-store/
+
+# Build outputs
+.next/
+dist/
+build/
+out/
+.medusa/
+.turbo/
+
+# Variáveis de ambiente
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+
+# Replit
+.config/
+.upm/
+.cache/
+.local/
+
+# Testes / coverage
+coverage/
+
+# TypeScript
+*.tsbuildinfo
+.next/types/
+
+# Payload uploads em dev
+media/
+
+# Banco de dados local (caso use SQLite em dev)
+*.db
+*.sqlite
+*.sqlite3

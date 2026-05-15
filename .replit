@@ -1,0 +1,64 @@
+modules = ["nodejs-22", "postgresql-16"]
+run = "pnpm dev"
+hidden = [".config", ".next", ".turbo", "node_modules"]
+entrypoint = "README.md"
+
+[nix]
+channel = "stable-24_05"
+
+[env]
+PNPM_HOME = "$HOME/.local/share/pnpm"
+PATH = "$PNPM_HOME:$PATH"
+COREPACK_HOME = "$HOME/.cache/corepack"
+
+[deployment]
+deploymentTarget = "autoscale"
+build = ["pnpm", "install", "--frozen-lockfile=false", "&&", "pnpm", "build"]
+run = ["pnpm", "--filter", "@maison-des-parfums/storefront", "start"]
+
+[[ports]]
+localPort = 3000
+externalPort = 80
+description = "Next.js storefront"
+
+[[ports]]
+localPort = 3001
+externalPort = 3001
+description = "Payload CMS"
+
+[[ports]]
+localPort = 9000
+externalPort = 9000
+description = "Medusa backend"
+
+[[ports]]
+localPort = 7700
+externalPort = 7700
+description = "Meilisearch (busca)"
+
+[workflows]
+runButton = "Storefront dev"
+
+[[workflows.workflow]]
+name = "Storefront dev"
+mode = "sequential"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "pnpm --filter @maison-des-parfums/storefront dev"
+
+[[workflows.workflow]]
+name = "Full stack dev"
+mode = "parallel"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "pnpm --filter @maison-des-parfums/commerce dev"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "pnpm --filter @maison-des-parfums/cms dev"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "pnpm --filter @maison-des-parfums/storefront dev"
