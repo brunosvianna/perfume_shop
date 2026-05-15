@@ -31,14 +31,42 @@ Marque o que **se aplica** e o que **não se aplica**:
 
 ## 4. Identidade visual
 
-- **Paleta principal**: _(3 cores: primária / secundária / acento — em HEX)_
-  - Primária: `#________`
-  - Secundária: `#________`
-  - Acento (gold/champagne sugerido): `#________`
-- **Tipografia título**: _ex.: Cormorant Garamond, Playfair Display, EB Garamond_
-- **Tipografia corpo**: _ex.: Inter, Lora, Source Sans_
-- **Estilo de fotografia**: _ex.: fundo escuro com luz lateral / lifestyle clean / closed-up macro_
-- **Símbolos / motifs**: _ex.: arabescos, cristais facetados, plumas, linhas finas dourado_
+### Paleta oficial
+
+| Cor | HEX | Uso sugerido | Token Tailwind |
+|---|---|---|---|
+| Cream | `#efe6d8` | Fundo padrão, papel, cartões | `cream` |
+| Iris (lilás) | `#c481fc` | Acento, linhas, hover, highlights | `iris` |
+| Iris Deep (violeta profundo) | `#470381` | Botões primários, títulos display, links | `iris-deep` |
+| Obsidian | `#0f0f0f` | Texto base, contornos, contraste forte | `obsidian` |
+
+### Logo
+
+- **Símbolo**: flor estilizada de 5 pétalas, traço orgânico/manual, **fundo transparente, sem contorno**.
+- **Arquivos-mestre**: `docs/brand-assets/logo/` (ver README dessa pasta).
+- **Versão atualmente em uso**: `flor-iris.png` (lilás `#c481fc`) → cópia em `apps/storefront/public/logo.png`.
+- **Variações disponíveis**: iris, iris-deep, obsidian, cream e outline — uma por cor da paleta. Algumas precisam ser repostas (ver aviso em `docs/brand-assets/README.md`).
+- **Aplicação**: sobre `cream` → iris / iris-deep / obsidian. Sobre `iris-deep` ou `obsidian` → cream / outline.
+
+### Tipografia
+
+Mesmo par tipográfico da loja-irmã **Maison des Decants** para coerência de brand family. Ambas no Google Fonts, gratuitas, carregadas via `next/font`:
+
+- **Cormorant Garamond** — serifada para títulos (h1, h2, h3) e elementos de destaque. Pesos 300, 400, 500, 600, com itálico. Dá o tom editorial e premium da marca.
+- **Inter** — sem serifa para texto de corpo, botões, navegação e UI. Variable font, todos os pesos disponíveis automaticamente. Garante legibilidade e limpeza.
+
+Tokens Tailwind: `font-display` (Cormorant) e `font-sans` (Inter — padrão herdado pelo `<body>`).
+
+Configuração viva em [apps/storefront/app/layout.tsx](apps/storefront/app/layout.tsx) e [apps/storefront/tailwind.config.ts](apps/storefront/tailwind.config.ts).
+
+### Estilo de fotografia (a definir)
+
+- _ex.: fundo escuro com luz lateral / lifestyle clean / close-up macro do frasco e do lacre_
+
+### Motifs / símbolos secundários
+
+- A flor do logo como elemento decorativo isolado.
+- Possíveis: linhas finas violetas, arabescos sutis, granulações de papel.
 
 ## 5. Concorrência / referências
 

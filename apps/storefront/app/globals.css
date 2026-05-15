@@ -5,10 +5,19 @@
 @layer base {
   :root {
     color-scheme: light;
+    --color-cream: #efe6d8;
+    --color-iris: #c481fc;
+    --color-iris-deep: #470381;
+    --color-obsidian: #0f0f0f;
   }
 
   html {
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-iris);
+    color: var(--color-cream);
   }
 }

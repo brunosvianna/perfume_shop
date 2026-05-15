@@ -1,0 +1,35 @@
+# Medusa build outputs
+.medusa/
+dist/
+build/
+
+# Dependências
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+
+# Ambiente
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Uploads locais (dev)
+uploads/
+static/
+
+# Cache
+.cache/
+.turbo/
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+
+# TypeScript
+*.tsbuildinfo

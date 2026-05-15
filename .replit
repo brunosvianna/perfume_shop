@@ -1,6 +1,6 @@
 modules = ["nodejs-22", "postgresql-16"]
 run = "pnpm dev"
-hidden = [".config", ".next", ".turbo", "node_modules"]
+hidden = [".config", ".next", ".turbo", ".medusa", "node_modules"]
 entrypoint = "README.md"
 
 [nix]
@@ -22,22 +22,27 @@ externalPort = 80
 description = "Next.js storefront"
 
 [[ports]]
-localPort = 3001
-externalPort = 3001
-description = "Payload CMS"
-
-[[ports]]
 localPort = 9000
 externalPort = 9000
-description = "Medusa backend"
+description = "Medusa commerce + admin (/operacao)"
+
+[[ports]]
+localPort = 3001
+externalPort = 3001
+description = "Payload CMS (futuro)"
+
+[[ports]]
+localPort = 6379
+externalPort = 6379
+description = "Redis local"
 
 [[ports]]
 localPort = 7700
 externalPort = 7700
-description = "Meilisearch (busca)"
+description = "Meilisearch (futuro)"
 
 [workflows]
-runButton = "Storefront dev"
+runButton = "Full stack dev"
 
 [[workflows.workflow]]
 name = "Storefront dev"
@@ -48,16 +53,24 @@ task = "shell.exec"
 args = "pnpm --filter @maison-des-parfums/storefront dev"
 
 [[workflows.workflow]]
-name = "Full stack dev"
-mode = "parallel"
+name = "Commerce dev"
+mode = "sequential"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "bash scripts/dev-services.sh"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
 args = "pnpm --filter @maison-des-parfums/commerce dev"
 
+[[workflows.workflow]]
+name = "Full stack dev"
+mode = "parallel"
+
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "pnpm --filter @maison-des-parfums/cms dev"
+args = "bash scripts/dev-services.sh && pnpm --filter @maison-des-parfums/commerce dev"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
